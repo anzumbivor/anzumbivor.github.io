@@ -1,47 +1,45 @@
-# Fahim Anzum | Research and applied projects
+# Fahim Anzum
 
-Static portfolio for [anzumbivor.github.io](https://anzumbivor.github.io/). No build step, package installation or API keys are required.
+**AI researcher, data scientist and educator** · [Visit my website](https://anzumbivor.github.io/) · [Google Scholar](https://scholar.google.com/citations?user=gziajGcAAAAJ) · [LinkedIn](https://www.linkedin.com/in/anzumbivor/)
 
-## Publishing
+I study how we can tell whether an AI system’s explanation reflects the evidence behind its prediction. At the University of Calgary, I investigated this question through emotion recognition in social media posts. My applied work spans Canadian healthcare, energy and municipal planning.
 
-Extract the archive and copy its contents into the existing GitHub Pages publishing directory. Keep `index.html`, `assets/` and `data/` together at that level. Keep the current publishing branch, directory and domain settings. Review the changes before committing. The included Google verification file belongs at the site root.
+[Research](https://anzumbivor.github.io/research.html) · [Projects](https://anzumbivor.github.io/projects.html) · [Publications](https://anzumbivor.github.io/publications.html) · [Teaching and experience](https://anzumbivor.github.io/experience.html)
 
-## Local preview
+## Explore the work
 
-From the folder containing `index.html`, run the following with Python 3.
+### [What drives an emotion prediction?](https://anzumbivor.github.io/xemorec.html)
+
+Compare attention and Integrated Gradients on the same post in **xEmoRec**. See which parts of the post each method highlights and what happens to the model’s confidence when that evidence is removed.
+
+The earlier studies show how [SSEL](https://anzumbivor.github.io/ssel.html) captures interpretable cues and how [EmoBlend Fusion](https://anzumbivor.github.io/emoblend.html) combines them with contextual predictions. Try the fusion slider to see how the balance affects performance.
+
+### [Where and when do traffic incidents recur in Calgary?](https://anzumbivor.github.io/municipal.html#dashboard)
+
+Explore **40,487 incident reports** in an interactive dashboard. Filter by year, quadrant, weekday or time of day to compare recurring locations and peak periods.
+
+### [What shapes public trust in Canadian healthcare?](https://anzumbivor.github.io/healthcare.html)
+
+Explore how sentiment and topic analysis revealed concerns about access to care, healthcare spending and relationships with providers.
+
+---
+
+<details>
+<summary><strong>Run and maintain the website</strong></summary>
+
+The site uses HTML, CSS and JavaScript on GitHub Pages. No build step is required.
+
+From the repository root, start a local server with Python 3.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local website](http://127.0.0.1:8000/). The dashboard fetches its CSV over HTTP, so opening a local HTML file directly can prevent the charts from loading.
+Open [localhost:8000](http://127.0.0.1:8000/). The dashboard loads its CSV over HTTP, so preview it through the server.
 
-## Editing guide
+- Edit the HTML files at the repository root to update page content. Keep shared navigation and footer links consistent across pages.
+- Shared styles and page scripts live in [assets/css](assets/css/) and [assets/js](assets/js/).
+- Find study figures in [assets/images](assets/images/) and editable thumbnails in [assets/images/research](assets/images/research/).
+- The dashboard and download link share [the processed incident dataset](data/calgary-incidents.csv).
 
-| Location | Purpose |
-| --- | --- |
-| `index.html` | Biography, social links, education and recent news |
-| `research.html` | Research summaries, topic filters and thumbnail links |
-| `ssel.html`, `emoblend.html`, `xemorec.html`, `responsible.html`, `healthcare.html` | Study details, evidence and bibliographies |
-| `projects.html` | Applied project summaries and links |
-| `municipal.html`, `geoscience.html`, `digital-trust.html` | Project details. Healthcare shares its page with Research. |
-| `publications.html`, `experience.html` | Publication records by year and professional experience |
-| `assets/css/` | Shared layout in base.css, article styles in content.css and dedicated page styles |
-| `assets/js/` | Shared navigation and individual features named by function |
-| `assets/images/research/` | Five editable SVG diagrams. Their bars and example post illustrate methods. Use the detail pages for measured results. |
-| `assets/images/` | Portrait, project artwork and paper figures grouped by study |
-| `data/calgary-incidents.csv` | Processed data for the Calgary dashboard |
-
-Page filenames stay at the root to preserve existing links. Shared navigation and footer markup are present in each page so links work without JavaScript. Apply site-wide menu changes across all 13 pages.
-
-### Adding a study
-
-Copy a study section in `research.html`. Match the space-separated names in `data-tags` to the filter buttons' `data-area` values. Update both links, the SVG filename and the image description. Use a 300 by 212 viewBox for new diagrams.
-
-### Updating results and records
-
-Add publication articles to the appropriate year section. When adding a year, keep the section ID in the form `yr2026` and add its link in the year navigation. Update matching study bibliographies separately.
-
-The dashboard reads the same file linked by the CSV download button. Keep the columns `year`, `quadrant`, `weekday`, `hour`, `month_start`, `time_period` and `incident_info`. If the date range changes, update the surrounding project text and initial counts.
-
-Before publishing, test the research filters and thumbnails, search for a publication, move the fusion slider, switch attribution methods and reset the dashboard after filtering.
+</details>
