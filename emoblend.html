@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Fahim Anzum | EmoBlend Fusion and the Role of Context</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/content.css">
+    <script defer src="assets/js/navigation.js"></script>
+    <script defer src="assets/js/fusion.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" aria-label="Fahim Anzum home" href="index.html">
+          F Anzum<span></span>
+        </a>
+        <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav">
+          <a href="index.html">Home</a>
+          <a aria-current="page" href="research.html">Research</a>
+          <a href="projects.html">Projects</a>
+          <a href="publications.html">Publications</a>
+          <a href="experience.html">Experience</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content" class="inner wrap study">
+      <a href="research.html">All research</a>
+      <h1>EmoBlend Fusion and the role of context</h1>
+      <p class="intro">
+        EmoBlend Fusion evaluates the contribution of explicit and contextual evidence to emotion
+        recognition. The study used the larger CARER benchmark of 416,809 social media posts and
+        evaluated transfer to the multilabel setting on GoEmotions.
+      </p>
+
+      <h2>Two independent predictions</h2>
+      <p>
+        I kept the SSEL ensemble as one pathway. In the second, a transformer encodes each token in
+        context. Convolutional filters extract local patterns and a bidirectional LSTM integrates
+        evidence from both directions in the sequence. Each pathway predicts probabilities over the same
+        emotion labels.
+      </p>
+
+      <figure>
+        <a href="assets/images/emoblend/architecture.png">
+          <img loading="lazy" src="assets/images/emoblend/architecture.png" alt="EmoBlend Fusion combines class probabilities after each pathway has made a prediction.">
+        </a>
+        <figcaption>
+          EmoBlend Fusion combines class probabilities after each pathway has made a prediction.
+        </figcaption>
+      </figure>
+
+      <h2>How much weight should each model receive?</h2>
+      <p>
+        For each label, I multiplied the explicit probability by α and the contextual probability by 1 −
+        α, then added the two. I selected α within the training split by five-fold cross-validation. Try
+        the seven measured settings below to see how performance varied across folds.
+      </p>
+      <div class="plot">
+        <label for="alpha">Weight assigned to SSEL</label>
+        <input id="alpha" type="range" min="0" max="6" value="3" step="1">
+        <output id="score" for="alpha"></output>
+      </div>
+      <p>
+        The highest mean F1 was 0.940 at 45% explicit and 55% contextual weight. An equal split scored
+        0.939. That small difference relative to fold variation suggests a useful range around balanced
+        weights. It gives little reason to expect exactly 45% to transfer to another task.
+      </p>
+
+      <h2>What changed when a pathway was removed?</h2>
+      <p>
+        I compared the two standalone predictors with their combination under the same CARER protocol.
+        These results belong to the fusion experiment and should be compared within this table.
+      </p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Model Configuration</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">Precision</th>
+              <th scope="col">Recall</th>
+              <th scope="col">F1-score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">SSEL-based ensemble only</th>
+              <td>88.6%</td>
+              <td>0.89</td>
+              <td>0.88</td>
+              <td>0.88</td>
+            </tr>
+            <tr>
+              <th scope="row">BERT–CNN–BiLSTM only</th>
+              <td>90.0%</td>
+              <td>0.91</td>
+              <td>0.91</td>
+              <td>0.91</td>
+            </tr>
+            <tr class="best-row">
+              <th scope="row">EmoBlend Fusion</th>
+              <td>94.0%</td>
+              <td>0.94</td>
+              <td>0.95</td>
+              <td>0.94</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Fusion reached 0.94 F1, compared with 0.91 for the contextual pathway and 0.88 for the explicit
+        ensemble. Recall rose to 0.95. The class-level breakdown shows which emotions still overlap
+        after combining both sources of evidence.
+      </p>
+
+      <figure>
+        <a href="assets/images/emoblend/confusion-matrix.png">
+          <img loading="lazy" src="assets/images/emoblend/confusion-matrix.png" alt="EmoBlend Fusion predictions by emotion on CARER.">
+        </a>
+        <figcaption>EmoBlend Fusion predictions by emotion on CARER.</figcaption>
+      </figure>
+
+      <h2>Multilabel evaluation</h2>
+      <p>
+        On GoEmotions, the fusion model achieved precision of 0.5404, recall of 0.5577 and F1 of 0.5569.
+        The task permits overlapping labels, so its scores should be interpreted separately from
+        six-class CARER.
+      </p>
+
+      <h2>What LIME revealed about the two pathways</h2>
+      <p>
+        I applied Local Interpretable Model-Agnostic Explanations (LIME) to each pathway’s probabilities
+        before fusion. For each true emotion, I averaged signed weights over validation examples,
+        assigning zero when a feature was absent from a local explanation. The table shows selected
+        results from dissertation Tables 4.14 and 4.15.
+      </p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Pathway</th>
+              <th>Feature or token</th>
+              <th>Sadness</th>
+              <th>Joy</th>
+              <th>Love</th>
+              <th>Fear</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Explicit</td>
+              <td>thankful</td>
+              <td>−0.031</td>
+              <td>+0.060</td>
+              <td>+0.047</td>
+              <td>−0.026</td>
+            </tr>
+            <tr>
+              <td>Contextual</td>
+              <td>thankful</td>
+              <td>−0.021</td>
+              <td>+0.050</td>
+              <td>+0.032</td>
+              <td>−0.017</td>
+            </tr>
+            <tr>
+              <td>Explicit</td>
+              <td>lonely</td>
+              <td>+0.058</td>
+              <td>−0.032</td>
+              <td>−0.029</td>
+              <td>+0.043</td>
+            </tr>
+            <tr>
+              <td>Contextual</td>
+              <td>lonely</td>
+              <td>+0.050</td>
+              <td>−0.020</td>
+              <td>−0.018</td>
+              <td>+0.023</td>
+            </tr>
+            <tr>
+              <td>Explicit</td>
+              <td>Positive sentiment density</td>
+              <td>−0.032</td>
+              <td>+0.043</td>
+              <td>+0.038</td>
+              <td>−0.026</td>
+            </tr>
+            <tr>
+              <td>Contextual</td>
+              <td>loved</td>
+              <td>−0.018</td>
+              <td>+0.032</td>
+              <td>+0.052</td>
+              <td>−0.014</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Both pathways associated “thankful” with joy and love. The explicit model also exposed aggregate
+        sentiment and stylistic features, while the contextual model distinguished the stronger
+        association of “loved” with love. These are local surrogate estimates aggregated by class. Their
+        magnitudes are not causal effects or directly comparable measures of pathway importance.
+      </p>
+
+      <h2>Findings and impact</h2>
+      <p>
+        The controlled ablation showed that each pathway contributed predictive information beyond the
+        other. The weight sweep found similar results near an even split, while LIME exposed areas of
+        overlap in the evidence. Together these findings support testing hybrid models at the component
+        level before interpreting an individual prediction.
+      </p>
+
+      <section class="bibliography">
+        <h2>Publications</h2>
+
+        <article class="publication" id="emoblend-conference">
+          <div>
+            <h3>
+              <a href="https://doi.org/10.1109/ICHMS59971.2024.10555818" target="_blank" rel="noopener noreferrer">EmoBlend Fusion: Leveraging Handcrafted and Deep Features for Emotion Detection</a>
+            </h3>
+            <p>
+              <strong>Fahim Anzum</strong> and Marina L. Gavrilova
+            </p>
+            <p class="pub-venue">
+              IEEE 4th International Conference on Human-Machine Systems (ICHMS), pp. 1–6, 2024.
+            </p>
+          </div>
+          <span class="tag">Best Student Paper Award</span>
+          <p>
+            <a href="https://scholar.google.com/scholar?q=%22EmoBlend+Fusion%3A+Leveraging+Handcrafted+and+Deep+Features+for+Emotion+Detection%22">Google Scholar</a>
+          </p>
+        </article>
+
+        <article class="publication" id="emoblend-journal">
+          <div>
+            <h3>
+              EmoBlend Fusion: Towards Trustworthy Emotion Recognition in Social Media Through Hybrid Feature
+              Fusion
+            </h3>
+            <p>
+              <strong>Fahim Anzum</strong> and Marina L. Gavrilova
+            </p>
+            <p class="pub-venue">IEEE Transactions on Computational Social Systems (TCSS), 2026.</p>
+          </div>
+          <span class="tag">Under review</span>
+          <p>
+            <a href="https://scholar.google.com/citations?user=gziajGcAAAAJ&amp;hl=en">Google Scholar</a>
+          </p>
+        </article>
+
+        <article class="publication" id="doctoral-dissertation">
+          <div>
+            <h3>Toward Trustworthy Affective AI: From Interpretable Evidence to Faithful Explanation</h3>
+            <p>
+              <strong>Fahim Anzum</strong>
+            </p>
+            <p class="pub-venue">Ph.D. dissertation, University of Calgary, November 2026.</p>
+            <p>
+              <a class="text-link" href="https://hdl.handle.net/1880/126610">Read dissertation </a>
+            </p>
+          </div>
+          <span class="tag">Doctoral dissertation</span>
+          <p>
+            <a href="https://scholar.google.com/scholar?q=%22Toward+Trustworthy+Affective+AI%3A+From+Interpretable+Evidence+to+Faithful+Explanation%22">Google Scholar</a>
+          </p>
+        </article>
+      </section>
+      <div class="more">
+        <a href="research.html">Research overview</a>
+        <a href="xemorec.html">Explore xEmoRec</a>
+      </div>
+    </main>
+
+    <footer class="wrap">
+      <a href="mailto:fahim.anzum@ucalgary.ca">fahim.anzum@ucalgary.ca</a>
+      <div>
+        <a href="https://www.linkedin.com/in/anzumbivor/">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=gziajGcAAAAJ">Google Scholar</a>
+        <a href="https://github.com/anzumbivor">GitHub</a>
+      </div>
+    </footer>
+    <a href="#top" class="up" aria-label="Back to top" title="Back to top">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 15l7-7 7 7"/>
+      </svg>
+    </a>
+  </body>
+</html>

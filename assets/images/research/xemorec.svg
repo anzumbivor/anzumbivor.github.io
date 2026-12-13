@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 212" font-family="Arial, sans-serif" text-anchor="middle">
+  <title>Testing an explanation by removing highlighted evidence</title>
+  <rect x="0" y="0" width="300" height="212" rx="16" fill="#edf6f5"/>
+  <text x="150" y="31" font-size="17" fill="#153b49" font-weight="600">Joy confidence</text>
+  <rect x="20" y="43" width="260" height="39" rx="8" fill="#fff"/>
+  <rect x="106" y="49" width="41" height="27" rx="4" fill="#ffda9d"/>
+  <text x="150" y="68" font-size="17" fill="#153b49" font-weight="600"><tspan x="78">I’m so</tspan><tspan x="126">glad</tspan><tspan x="192">you came</tspan></text>
+  <path d="M126 83v18" fill="none" stroke="#087369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M121 99h10l-5 6Z" fill="#087369"/>
+  <text x="205" y="98" font-size="14" fill="#087369" font-weight="600">Remove cue</text>
+  <rect x="20" y="109" width="260" height="39" rx="8" fill="#fff"/>
+  <text x="150" y="134" font-size="17" fill="#153b49" font-weight="600"><tspan x="78">I’m so</tspan><tspan x="126">glad</tspan><tspan x="192">you came</tspan></text>
+  <rect x="106" y="115" width="41" height="26" rx="4" fill="#153b49"/>
+  <text x="126" y="133" font-size="15" fill="#fff" font-weight="600">•••</text>
+  <text x="80" y="172" font-size="14" fill="#153b49" font-weight="600">Before</text>
+  <text x="80" y="194" font-size="14" fill="#153b49" font-weight="600">After</text>
+  <rect x="112" y="161" width="133" height="12" rx="4" fill="#087369"/>
+  <rect x="112" y="183" width="51" height="12" rx="4" fill="#cb792b"/>
+</svg>

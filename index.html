@@ -1,325 +1,163 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fahim Anzum | Home</title>
-  <link rel="icon" href="assets/img/favicon.ico">
-  <link rel="stylesheet" href="css/style.css">
-  <!-- Font Awesome -->
-<link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
-<!-- Academicons (Google Scholar) -->
-<link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-
-
-
-</head>
-<body class="home">
-<header>
-  <div class="container">
-    <div class="navbar">
-      <a class="brand" href="index.html">Fahim Anzum</a>
-
-      <div class="controls">
-  <button class="themebtn" id="themeBtn" type="button">Dark</button>
-  <button class="mobile" id="menuBtn" aria-label="Menu">Menu</button>
-</div>
-
-      <nav class="navlinks" id="navLinks" aria-label="Primary navigation">
-        <a data-nav href="index.html">Home</a>
-        <a data-nav href="research.html">Research</a>
-        <a data-nav href="publications.html">Publications</a>
-        <a data-nav href="experience.html">Experience</a>
-      </nav>
-    </div>
-  </div>
-</header>
-
-<main class="container">
-
-  <section class="section" id="bio">
-    <div class="grid">
-      <div class="card">
-        <!-- <div class="h1">Fahim Anzum</div> -->
-        <!-- <p class="subtitle">
-          Computer Science Ph.D. Candidate · Trustworthy & Explainable AI (TXAI) · University of Calgary
-        </p> -->
-
-        <p>
-  Greetings! I am a Computer Science Ph.D. candidate at the
-  <a href="http://ucalgary.ca/" target="_blank" rel="noopener">University of Calgary</a>,
-  advised by <a href="https://btlabuofc.wixsite.com/btlab/copy-of-about-dr-gavrilova" target="_blank" rel="noopener">
-  Prof. Marina L. Gavrilova</a> in the
-  <a href="https://btlabuofc.wixsite.com/btlab" target="_blank" rel="noopener">
-  Biometric Technologies Lab (BT Lab)</a>.
-  My research studies the temporal dynamics of linguistic, affective, and psychological traits in human- and LLM-generated social media text,
-  with the goal of building interpretable deep learning architectures for misinformation detection and trustworthy AI systems.
-  I develop hybrid models that fuse domain-specific interpretable features with contextual representations from large language models
-  to enable transparent affect and behavior modeling.
-  I am broadly interested in advancing <strong>Generative Explainable AI (G-XAI)</strong> by integrating LLM-driven 
-    explanations with online social behavioral and psychological signals to enable trustworthy, user-centric human-AI interaction.
-</p>
-
-<p>
-  In collaboration with Alberta Health Services, the University of Calgary’s Department of Political Science, and the Cumming School of Medicine,
-  I have led LLM-based social media mining initiatives to analyze public trust in Canadian healthcare and produce actionable insights for policy and practice.
-  My work has appeared in venues such as <strong>TMLR, IEEE Access, and IEEE Human-Machine Systems</strong>, among others, and is supported by NSERC, Alberta Innovates,
-  and institutional transdisciplinary grants.
-</p>
-
-
-        <!-- <p>
-          My research builds <b>Trustworthy and Explainable AI (TXAI)</b> frameworks by modeling users’ dynamic behavioral and psychological traits
-          from online social media (emotion, personality, and language). I design methods that fuse interpretable handcrafted features with
-          LLM-driven contextual representations, and apply them to trustworthy human–machine teaming, healthcare trust analytics, and explainable
-          policy recommendations for mental health and well-being.
-        </p> -->
-
-        <!-- <div class="chips" aria-label="Interests">
-          <span class="chip">TXAI / XAI</span>
-          <span class="chip">NLP + Social Computing</span>
-          <span class="chip">LLMs</span>
-          <span class="chip">Fairness & Bias</span>
-          <span class="chip">Mental Health & Safety</span>
-        </div>
-
-        <hr> -->
-
-        </div>
-
-      <aside class="profile">
-        <img class="avatar big" src="assets/img/Fahim Anzum_DP.png" alt="Fahim Anzum">
-        <div class="meta" style="margin-top:10px; text-align:center;">
-        </div>
-
-        <ul class="icons">
-
-  <li>
-    <a href="https://www.linkedin.com/in/anzumbivor/" target="_blank" aria-label="LinkedIn">
-      <i class="fa fa-linkedin"></i>
-    </a>
-  </li>
-
-  <li>
-    <a href="https://scholar.google.com/citations?user=gziajGcAAAAJ&hl=en"
-       target="_blank" aria-label="Google Scholar">
-      <i class="ai ai-google-scholar ai-lg"></i>
-    </a>
-  </li>
-
-            <li>
-    <a href="https://github.com/anzumbivor" target="_blank" aria-label="GitHub">
-      <i class="fa fa-github"></i>
-    </a>
-  </li>
-
-  <li>
-    <a href="mailto:fahim.anzum@ucalgary.ca" aria-label="Email">
-      <i class="fa fa-envelope-o"></i>
-    </a>
-  </li>
-
-  <li>
-    <a href="CV_Fahim Anzum.pdf" target="_blank" aria-label="CV">
-      <i class="fa fa-file-pdf-o"></i>
-    </a>
-  </li>
-</ul>
-
-
-
-        
-
-<!-- <div class="linksblock" aria-label="Profile links" style="margin-top:12px">
-  <div class="iconrow">
-    <a class="iconbtn" href="https://www.linkedin.com/in/anzumbivor/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4zM8 8h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2C19.7 8 22 10.3 22 15v9h-4v-8c0-1.9-.03-4.3-2.6-4.3-2.6 0-3 2-3 4.1v8.2H8z"/></svg></a>
-    <a class="iconbtn" href="https://scholar.google.com/citations?user=gziajGcAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2 1 9l11 7 9-5.73V17h2V9L12 2z"/><path d="M12 13 4 8.5V15l8 5 8-5V8.5z"/></svg></a>
-    <a class="iconbtn" href="https://github.com/anzumbivor" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.4-3.88-1.4-.53-1.3-1.29-1.65-1.29-1.65-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.26 3.4.96.1-.75.41-1.26.75-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.52.11-3.17 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 5.82 0c2.22-1.49 3.2-1.18 3.2-1.18.63 1.65.23 2.87.11 3.17.75.81 1.2 1.84 1.2 3.1 0 4.43-2.69 5.41-5.25 5.69.42.36.8 1.08.8 2.18v3.23c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg></a>
-  </div>
-  <div class="iconline">
-    <a class="textlink" href="mailto:fahim.anzum@ucalgary.ca" aria-label="Email"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg><span>fahim.anzum@ucalgary.ca</span></a>
-    <a class="textlink" href="CV_Fahim Anzum_Research_Latest.pdf" target="_blank" rel="noopener" aria-label="CV"><span>[CV]</span></a>
-  </div>
-</div> -->
-
-
-
-      </aside>
-    </div>
-  </section>
-
-
-
-
-  <section class="section" id="education">
-    <div class="card">
-      <h2 style="margin:0 0 6px">Education</h2>
-      <div class="timeline">
-        <div class="tnode">
-  <div class="degree">Doctor of Philosophy (Ongoing) · Computer Science</div>
-  <div class="edate">2021–Present</div>
-  <div class="school">University of Calgary</div>
-  <div class="details">Supervisor: Marina L Gavrilova; Research Lab: Biometric Technologies Laboratory</div>
-</div>
-<div class="tnode">
-  <div class="degree">Master of Science · Computer Science</div>
-  <div class="edate">2019–2021</div>
-  <div class="school">University of Calgary</div>
-  <div class="details">Supervisor: Mario Costa Sousa; Co-Supervisor: Usman Alim</div>
-</div>
-<div class="tnode">
-  <div class="degree">Bachelor of Science · Computer Science and Engineering</div>
-  <div class="edate">2014–2018</div>
-  <div class="school">Military Institute of Science and Technology</div>
-  <div class="details">Supervisors: Muhammad Nazrul Islam , Wali Mohammad Abdullah</div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Fahim Anzum | AI Researcher &amp; Data Scientist</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/content.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <script defer src="assets/js/navigation.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" aria-label="Fahim Anzum home" aria-current="page" href="index.html">
+          F Anzum<span></span>
+        </a>
+        <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav">
+          <a aria-current="page" href="index.html">Home</a>
+          <a href="research.html">Research</a>
+          <a href="projects.html">Projects</a>
+          <a href="publications.html">Publications</a>
+          <a href="experience.html">Experience</a>
+        </nav>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <section class="section" id="news">
-  <div class="card">
-    <h2 style="margin:0 0 10px">Recent News</h2>
-
-    <div class="newsbox" aria-label="News list">
-      <ul class="newslist">
-
-        <li class="news teach">
-          <span class="news-ico" aria-hidden="true">🎓</span>
-          <span class="news-text">
-            Fall 2026: Serving as Head TA for CPSC 319 (Data Structures, Algorithms, and their Applications).
-          </span>
-        </li>
-
-        <li class="news award">
-          <span class="news-ico" aria-hidden="true">🏆</span>
-          <span class="news-text">Received Open Doctoral Scholarship ($15,000).</span>
-        </li>
-
-        <li class="news pub">
-          <span class="news-ico" aria-hidden="true">✍️</span>
-          <span class="news-text">
-            <a href="https://link.springer.com/chapter/10.1007/978-3-032-02406-0_5" target="_blank" rel="noopener">Paper</a>
-            accepted in CISIM 2025.
-          </span>
-        </li>
-
-        <li class="news pub">
-          <span class="news-ico" aria-hidden="true">✍️</span>
-          <span class="news-text">
-            <a href="https://aisel.aisnet.org/amcis2025/intelfuture/intelfuture/46/" target="_blank" rel="noopener">Paper</a>
-            accepted in 31st AMCIS.
-          </span>
-        </li>
-
-        <li class="news teach">
-          <span class="news-ico" aria-hidden="true">🎓</span>
-          <span class="news-text">
-            Winter 2025: Serving as Head TA for CPSC 319 (Data Structures, Algorithms, and their Applications).
-          </span>
-        </li>
-
-        <li class="news award">
-          <span class="news-ico" aria-hidden="true">🏆</span>
-          <span class="news-text">
-            My paper
-            <a href="https://ieeexplore.ieee.org/abstract/document/10555818" target="_blank" rel="noopener">
-              EmoBlend Fusion: Leveraging Handcrafted and Deep Features for Emotion Detection
+    <main id="content">
+      <section class="wrap hero" aria-label="About me">
+        <div>
+          <!-- <small>
+            <svg width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 10q0 5-8 13Q4 15 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="2.7"/>
+            </svg>Waterloo, Ontario
+          </small> -->
+          <h2>Fahim Anzum, PhD</h2>
+          <div class="role">AI Researcher, Data Scientist &amp; Educator</div>
+          <p>
+            I’m a computer scientist and educator with over seven years of experience in applied AI research and data science across academia and industry. My PhD at the University of Calgary, under the supervision of <a href="https://btlabuofc.wixsite.com/btlab/copy-of-about-dr-gavrilova">Dr. Marina Gavrilova</a>, explored what makes an AI prediction trustworthy. I developed three frameworks to recognize emotions expressed in social media posts and test how faithfully AI explanations reflect model decisions. My research demonstrated how interpretable cues complement the context captured by language models and why attention alone can mislead us about what drove a prediction.
+          </p>
+          <p>
+            My applied research spans energy, healthcare and public-sector analytics, from developing computer vision solutions for geological characterization in collaboration with Suncor Energy to investigating public trust in Canadian healthcare to inform policy and evidence-based recommendations for Alberta Health Services, and developing operational analytics using City of Calgary open data to support municipal planning and resource allocation. My research has been recognized with IEEE Best Paper Awards and supported by competitive funding from Alberta Innovates, NSERC, Mitacs and the University of Calgary’s Transdisciplinary Connector Grants program, among others. Alongside my research, I have led multidisciplinary initiatives, taught undergraduate and graduate computer science courses in Canada and Bangladesh, and mentored emerging researchers.
+          </p>
+          <div class="actions">
+            <a class="btn" href="research.html">Explore Research</a>
+            <a class="btn ghost" href="projects.html">View Projects</a>
+          </div>
+        </div>
+        <aside>
+          <img class="portrait" src="assets/images/profile/fahim-anzum.png" alt="Fahim Anzum">
+          <div class="social">
+            <a href="https://www.linkedin.com/in/anzumbivor/" title="LinkedIn" aria-label="LinkedIn">
+              <svg width="25" height="25" fill="currentColor" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="3"/>
+                <path fill="white" d="M5 9h3v10H5zm5 0h3v1.4C15 7.6 20 8 20 13v6h-3v-5c0-3-4-3-4 0v5h-3z"/>
+                <circle cx="6.5" cy="6" r="1.6" fill="white"/>
+              </svg>
             </a>
-            received the Best Paper Award at
-            <a href="https://ichms.blog.torontomu.ca/" target="_blank" rel="noopener">IEEE ICHMS 2024</a>.
-          </span>
-        </li>
+            <a href="https://github.com/anzumbivor" title="GitHub" aria-label="GitHub">
+              <svg width="25" height="25" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.3.8-.6v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.5.1-3 0 0 .9-.3 3.1 1.1a10 10 0 0 1 5.6 0c2.1-1.4 3.1-1.1 3.1-1.1.6 1.5.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2.1v3c0 .3.2.7.8.6A11 11 0 0 0 12 1"/>
+              </svg>
+            </a>
+            <a href="https://scholar.google.com/citations?user=gziajGcAAAAJ" title="Google Scholar" aria-label="Google Scholar">
+              <svg width="25" height="25" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M0 10 12 1l12 9-5 4a7.5 7.5 0 0 0-14 0Z"/>
+                <circle cx="12" cy="16" r="6"/>
+              </svg>
+            </a>
+            <a href="mailto:fahim.anzum@ucalgary.ca" title="Email" aria-label="Email">
+              <svg width="25" height="25" fill="currentColor" viewBox="0 0 24 24">
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="3"/>
+                <path d="m3 6 9 7 9-7"/>
+                </g>
+              </svg>
+            </a>
+          </div>
+        </aside>
+      </section>
 
-        <li class="news teach old">
-          <span class="news-ico" aria-hidden="true">🎓</span>
-          <span class="news-text">
-            Fall 2023: Conducted
-            <a href="https://contacts.ucalgary.ca/info/cpsc/courses/f23/CPSC231" target="_blank" rel="noopener">CPSC 231</a>
-            as a course instructor at UCalgary.
-          </span>
-        </li>
+      <section class="selected">
+        <div class="wrap duo">
+          <div class="education">
+            <h2>Education</h2>
+            <ol class="path">
+              <li>
+                <small>2021–2026</small><strong>PhD in Computer Science</strong><br>University of
+                Calgary<br><span>Alberta Innovates and Eyes High Doctoral Scholar</span>
+              </li>
+              <li>
+                <small>2019–2021</small><strong>MSc in Computer Science</strong><br>University of
+                Calgary<br><span>Mitacs Accelerate Intern at Suncor Energy</span>
+              </li>
+              <li>
+                <small>2014–2018</small><strong>BSc in Computer Science and Engineering</strong><br>Military
+                Institute of Science and Technology, Dhaka
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h2 id="news">Recent News</h2>
+            <div role="region" aria-labelledby="news" tabindex="0" class="news">
+              <p>
+                <i aria-hidden="true">🎓</i><strong>Nov 23, 2026</strong>Completed my PhD requirements and
+                submitted <a href="https://hdl.handle.net/1880/126610">my dissertation on trustworthy affective
+                AI</a>.
+              </p>
+              <p>
+                <i aria-hidden="true">🎓</i><strong>Nov 17, 2026</strong>Defended my PhD at the University of
+                Calgary.
+              </p>
+              <p>
+                <i aria-hidden="true">🏆</i><strong>Jan 2026</strong>Received the $15,000 Open Doctoral
+                Scholarship.
+              </p>
+              <p>
+                <i aria-hidden="true">📝</i><strong>2025</strong>Our review of <a href="responsible.html">responsible AI for human decision-making</a> appeared in TMLR.
+              </p>
+              <p>
+                <i aria-hidden="true">📝</i><strong>2025</strong><a href="healthcare.html">Our study of public
+                trust in healthcare</a> was accepted at CISIM.
+              </p>
+              <p>
+                <i aria-hidden="true">🏅</i><strong>2025</strong><a href="publications.html#fairhealthgrid">FairHealthGrid</a> ranked in the top 25% of papers at
+                AMCIS.
+              </p>
+              <p>
+                <i aria-hidden="true">🏆</i><strong>2024</strong><a href="emoblend.html">EmoBlend Fusion</a>
+                received the IEEE ICHMS Best Student Paper Award.
+              </p>
+              <p>
+                <i aria-hidden="true">🎓</i><strong>Fall 2023</strong>Taught CPSC 231 to approximately 160
+                students at Calgary.
+              </p>
+              <p>
+                <i aria-hidden="true">🏆</i><strong>2022</strong>Our work on lexicon-based sentiment analysis
+                received the IEEE ICCI*CC Best Paper Award.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-        <li class="news service old">
-          <span class="news-ico" aria-hidden="true">✅</span>
-          <span class="news-text">
-            Attended <a href="https://dis.acm.org/2023/" target="_blank" rel="noopener">ACM DIS 2023</a> as a student volunteer.
-          </span>
-        </li>
-
-        <li class="news milestone old">
-          <span class="news-ico" aria-hidden="true">🎯</span>
-          <span class="news-text">Successfully defended my Ph.D. candidacy on April 25, 2023.</span>
-        </li>
-
-        <li class="news award old">
-          <span class="news-ico" aria-hidden="true">🏆</span>
-          <span class="news-text">
-            Our paper received Best Paper Award at
-            <a href="https://www.i2cicc.org/home" target="_blank" rel="noopener">IEEE ICCI*CC 2022</a>.
-          </span>
-        </li>
-
-        <li class="news pub old">
-          <span class="news-ico" aria-hidden="true">✍️</span>
-          <span class="news-text">
-            My paper accepted at <a href="https://art-science.org/cyberworlds/cw22/" target="_blank" rel="noopener">IEEE CW 2022</a>.
-          </span>
-        </li>
-
-        <li class="news service old">
-          <span class="news-ico" aria-hidden="true">✅</span>
-          <span class="news-text">Attended <a href="https://chi2022.acm.org/" target="_blank" rel="noopener">CHI 2022</a>.</span>
-        </li>
-
-        <li class="news award old">
-          <span class="news-ico" aria-hidden="true">🏆</span>
-          <span class="news-text">
-            Received the
-            <a href="https://albertainnovates.ca/programs/graduate-student-scholarships/" target="_blank" rel="noopener">
-              Alberta Innovates Graduate Student Scholarship
-            </a>.
-          </span>
-        </li>
-
-        <li class="news milestone old">
-          <span class="news-ico" aria-hidden="true">🏛️</span>
-          <span class="news-text">Started Ph.D. in Computer Science at the University of Calgary on September 1, 2021.</span>
-        </li>
-
-        <li class="news milestone old">
-          <span class="news-ico" aria-hidden="true">🎯</span>
-          <span class="news-text">Successfully defended my M.Sc. thesis on August 17, 2021.</span>
-        </li>
-
-        <li class="news award old">
-          <span class="news-ico" aria-hidden="true">🏆</span>
-          <span class="news-text">
-            Received
-            <a href="https://iac01.ucalgary.ca/FGSA/Public/SpecificAward.aspx?AwardID=5956" target="_blank" rel="noopener">
-              Eyes High International Doctoral Recruitment Scholarship
-            </a>.
-          </span>
-        </li>
-
-        <li class="news milestone old">
-          <span class="news-ico" aria-hidden="true">🏛️</span>
-          <span class="news-text">
-            Joined the <a href="https://pages.cpsc.ucalgary.ca/~marina/HomePHP/index.php/block/24.html" target="_blank" rel="noopener">BT Lab</a>
-            as a Ph.D. student (September 2021).
-          </span>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-
-  <div class="footer">© <span id="year"></span> Fahim Anzum</div>
-</main>
-
-<script src="js/main.js"></script>
-</body>
+    <footer class="wrap">
+      <a href="mailto:fahim.anzum@ucalgary.ca">fahim.anzum@ucalgary.ca</a>
+      <div>
+        <a href="https://www.linkedin.com/in/anzumbivor/">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=gziajGcAAAAJ">Google Scholar</a>
+        <a href="https://github.com/anzumbivor">GitHub</a>
+      </div>
+    </footer>
+    <a href="#top" class="up" aria-label="Back to top" title="Back to top">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 15l7-7 7 7"/>
+      </svg>
+    </a>
+  </body>
 </html>

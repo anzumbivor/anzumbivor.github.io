@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 212" font-family="Arial, sans-serif" text-anchor="middle">
+  <title>Public discussion and trust in Canadian healthcare</title>
+  <rect x="0" y="0" width="300" height="212" rx="16" fill="#edf6f5"/>
+  <rect x="19" y="15" width="262" height="87" rx="8" fill="#fff"/>
+  <path d="M227 101v14l21-14Z" fill="#fff"/>
+  <rect x="33" y="28" width="31" height="60" rx="2" fill="#c33d43"/>
+  <rect x="123" y="28" width="31" height="60" rx="2" fill="#c33d43"/>
+  <path d="M93 32l6 12 6-3-3 16 10-9 1 5 9-1-4 10 4 2-18 13 2 4-12-2v8h-2v-8l-12 2 2-4-18-13 5-2-4-10 9 1 1-5 10 9-3-16 6 3Z" fill="#c33d43"/>
+  <path d="M178 59h15l7-13 10 25 8-13h41" fill="none" stroke="#087369" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="150" y="134" font-size="19" fill="#153b49" font-weight="600">Canadian healthcare</text>
+  <rect x="14" y="149" width="84" height="34" rx="14" fill="#c6e8df"/>
+  <rect x="106" y="149" width="78" height="34" rx="14" fill="#ffda9d"/>
+  <rect x="192" y="149" width="94" height="34" rx="14" fill="#c6e8df"/>
+  <text x="56" y="171" font-size="15" fill="#153b49" font-weight="600">Access</text>
+  <text x="145" y="171" font-size="15" fill="#153b49" font-weight="600">Trust</text>
+  <text x="239" y="171" font-size="15" fill="#153b49" font-weight="600">Spending</text>
+</svg>

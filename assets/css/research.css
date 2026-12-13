@@ -1,0 +1,97 @@
+/* Research filters and study summaries */
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 24px 0 10px;
+}
+
+.filters button {
+  font-size: .93rem;
+  padding: 8px 12px;
+}
+
+.filters button:hover {
+  background: #edf5f4;
+}
+
+.filters [aria-pressed=true] {
+  background: #095f5a;
+  color: white;
+}
+
+.filters [aria-pressed=true]:hover {
+  background: #095f5a;
+  color: white;
+}
+
+@media (max-width: 680px) {
+  .filters button {
+    font-size: .88rem;
+  }
+}
+
+.research {
+  max-width: 1040px;
+}
+
+.studyrow {
+  display: grid;
+  grid-template-columns: minmax(240px, 28%) minmax(0, 1fr);
+  align-items: center;
+  gap: 4%;
+  padding: 28px 0;
+  border-bottom: 1px solid #d9e6e5;
+}
+
+.research-art {
+  display: block;
+  border-radius: 16px;
+}
+
+.research-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.research-art:is(:hover, :focus-visible) {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.inner .studyrow h2 {
+  margin: 0;
+}
+
+.inner .studyrow h2 a {
+  color: #142c3b;
+  text-decoration: none;
+}
+
+.inner .studyrow h2 a:hover {
+  text-decoration: underline;
+}
+
+.inner .studyrow p {
+  margin: 10px 0;
+}
+
+.studyrow .outcome {
+  color: var(--green);
+  font-size: .98rem;
+  font-weight: 600;
+}
+
+@media (max-width: 810px) {
+  .studyrow {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .research-art {
+    width: min(100%, 285px);
+    justify-self: center;
+  }
+}

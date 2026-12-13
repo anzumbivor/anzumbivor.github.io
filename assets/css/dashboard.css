@@ -1,0 +1,149 @@
+/* Calgary incident dashboard */
+
+.dashboard {
+  --primary: #096963;
+  --surface2: #eff6f5;
+  --border: #d7e3e3;
+  --muted: #395560;
+  margin: 26px 0;
+}
+
+.dashboard-chart {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.dashboard-chart h4 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.dashboard svg {
+  width: 100%;
+  display: block;
+}
+
+.traffic-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.traffic-filters label {
+  font-size: .92rem;
+  font-weight: bold;
+}
+
+.traffic-filters select {
+  display: block;
+  color: #173342;
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+  background: white;
+  padding: 8px 3px;
+  border-radius: 6px;
+  border: 1px solid #9ebbb9;
+}
+
+.traffic-filters button {
+  grid-column: 1/-1;
+  justify-self: end;
+  font-size: .9rem;
+}
+
+.metric {
+  background: #eaf5f3;
+  padding: 12px;
+  border-radius: 9px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 1.35rem;
+}
+
+.metric span {
+  color: #2c5556;
+  font-size: .9rem;
+}
+
+.dashboard-bar {
+  display: grid;
+  grid-template-columns: 28% 1fr 60px;
+  gap: 10px;
+  align-items: center;
+  font-size: .93rem;
+  margin: 6px 0;
+}
+
+.dashboard-bar strong {
+  text-align: right;
+}
+
+.project-bar-track {
+  background: #e9f3f1;
+  border-radius: 3px;
+}
+
+.project-bar-fill {
+  display: block;
+  height: 11px;
+  background: #147872;
+  border-radius: 3px;
+}
+
+#traffic-locations .dashboard-bar {
+  grid-template-columns: 56% 1fr 42px;
+  border-bottom: 1px solid #e6eeee;
+  padding: 5px 0;
+}
+
+#traffic-heatmap {
+  overflow: auto;
+}
+
+.traffic-heatmap :is(td, th) {
+  padding: 4px;
+  font-size: .8rem;
+  text-align: center;
+}
+
+.dashboard > a {
+  display: inline-block;
+  margin-top: 16px;
+}
+
+#traffic-status {
+  font-size: .95rem;
+}
+
+@media (max-width: 680px) {
+  .traffic-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-bar {
+    grid-template-columns: 45% 1fr 52px;
+  }
+
+  #traffic-monthly {
+    overflow: auto;
+  }
+
+  #traffic-monthly svg {
+    min-width: 550px;
+  }
+}

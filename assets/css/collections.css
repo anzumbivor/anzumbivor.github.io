@@ -1,0 +1,303 @@
+/* Projects and professional experience */
+
+.row {
+  border-bottom: 1px solid #dfe6e7;
+  display: flex;
+  align-items: center;
+  padding: 30px 0;
+  gap: 36px;
+}
+
+.row:last-child {
+  border: 0;
+}
+
+.row p {
+  margin-top: 8px;
+}
+
+.row small {
+  font-size: .78rem;
+}
+
+.row:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.collection p {
+  font-size: 1.04rem;
+  line-height: 1.62;
+  margin-top: 12px;
+}
+
+.collection {
+  padding: 38px 0 44px;
+  max-width: 1000px;
+}
+
+.collection h1 {
+  font-size: clamp(2.15rem, 3.55vw, 3.15rem);
+  margin: 10px 0 16px;
+  max-width: none;
+  text-wrap: balance;
+}
+
+.collection h2 {
+  font-size: clamp(1.7rem, 2.55vw, 2.25rem);
+  color: #095f5a;
+}
+
+.art {
+  display: block;
+  aspect-ratio: 1.08;
+  background: url(../images/projects/overview.png) no-repeat;
+  background-size: 304% auto;
+  border-radius: 14px;
+  transition: transform .2s;
+}
+
+.row:hover .art {
+  transform: scale(1.02);
+}
+
+.collection section {
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid #d6e4e4;
+}
+
+.collection .row {
+  padding: 18px 0;
+  gap: 26px;
+}
+
+.collection .row .art {
+  flex: 0 0 150px;
+}
+
+.collection h3 {
+  font-size: 1.7rem;
+}
+
+.collection article {
+  padding: 18px 0;
+}
+
+.collection article p {
+  margin: 6px 0;
+}
+
+.collection article h3 {
+  margin: 4px 0;
+}
+
+.collection article:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.refs {
+  display: flex;
+  gap: 6px 23px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.collection :is(.refs, article) a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.collection .eyebrow {
+  color: #096963;
+  font-size: .92rem;
+}
+
+.collection .subhead {
+  font-weight: bold;
+}
+
+.projects .intro {
+  font-size: 1.14rem;
+  max-width: 930px;
+  margin: 16px 0 25px;
+}
+
+.projects .row {
+  padding: 25px 0;
+  gap: 32px;
+  border-top: 1px solid #dfe7e7;
+  border-bottom: 0;
+}
+
+.projects .row .art {
+  flex-basis: 20%;
+  filter: saturate(.7);
+}
+
+.projects .row h2 {
+  color: #142c3b;
+  margin-top: 7px;
+  font-size: 1.95rem;
+}
+
+.projects .row:hover h2 {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.projects .row p {
+  margin: 9px 0 0;
+}
+
+.projects small {
+  flex-wrap: wrap;
+  font-size: .81rem;
+  letter-spacing: .08em;
+}
+
+.progress {
+  display: inline-block;
+  padding: 3px 11px;
+  color: #804311;
+  background: #fbead3;
+  border-radius: 15px;
+  font: 600 .87rem/1.5 Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.experience .teaching-intro a {
+  display: inline-block;
+  margin: 8px 0;
+  color: #096963;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.experience section > p {
+  margin-bottom: 8px;
+}
+
+.teaching-intro p {
+  margin-bottom: 8px;
+}
+
+.experience article {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  gap: 5%;
+  padding: 24px 0;
+}
+
+.experience article h3 {
+  font-size: 1.5rem;
+}
+
+.experience .exp-course {
+  padding: 8px 0;
+}
+
+.experience summary {
+  font-size: 1rem;
+  padding: 9px 0;
+}
+
+.experience details {
+  margin-top: 12px;
+}
+
+.experience .exp-terms {
+  color: #485b66;
+}
+
+.experience .eyebrow {
+  font-weight: 600;
+}
+
+.cta {
+  display: block;
+  color: var(--green);
+  margin-top: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .collection .row .art {
+    width: min(100%, 270px);
+    margin: 0 auto 12px;
+  }
+
+  .collection .row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 18px;
+  }
+
+  .projects .row .art {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 1.08;
+  }
+
+  .projects .row {
+    grid-template-columns: 135px 1fr;
+    gap: 20px;
+  }
+
+  .experience article {
+    grid-template-columns: 36% 1fr;
+    gap: 4%;
+  }
+}
+
+@media (max-width: 800px) {
+  .row {
+    display: block;
+  }
+}
+
+@media (max-width: 700px) {
+  .experience article {
+    display: block;
+  }
+
+  .experience article h3 {
+    margin: 6px 0;
+  }
+
+  .projects .row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .projects .row .art {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 2.3;
+  }
+
+  .projects .row h2 {
+    font-size: 1.72rem;
+  }
+
+  .projects small {
+    font-size: .78rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .collection {
+    padding: 26px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art {
+    transition: none;
+  }
+}

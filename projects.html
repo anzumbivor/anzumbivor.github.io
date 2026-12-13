@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Fahim Anzum | Projects</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/content.css">
+    <link rel="stylesheet" href="assets/css/collections.css">
+    <script defer src="assets/js/navigation.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" aria-label="Fahim Anzum home" href="index.html">
+          F Anzum<span></span>
+        </a>
+        <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav">
+          <a href="index.html">Home</a>
+          <a href="research.html">Research</a>
+          <a aria-current="page" href="projects.html">Projects</a>
+          <a href="publications.html">Publications</a>
+          <a href="experience.html">Experience</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content" class="wrap collection projects">
+      <h1>Applied Projects</h1>
+      <p class="intro">
+        My applied work spans transportation planning, energy, public health and digital media. I build
+        datasets from public records, images and text, then use statistical analysis and machine
+        learning to address practical questions, from where traffic incidents recur to how people
+        describe their experiences with healthcare.
+      </p>
+      <a class="row" href="municipal.html#dashboard">
+        <span aria-hidden="true" class="art" style="background-position:99.4% 47%"></span>
+        <div>
+          <small>Transportation · Municipal analytics </small>
+
+          <h2>Calgary traffic incidents</h2>
+          <p>
+            I built a Python and SQL pipeline to turn Calgary’s open incident records into a consistent
+            reporting dataset. After removing 1,492 duplicates, I analyzed 40,487 reports by time of day,
+            quadrant and recurring location. The dashboard helps transportation analysts identify
+            intersections and travel periods that warrant closer investigation.
+          </p>
+          <strong class="cta">Explore the interactive dashboard</strong>
+        </div>
+      </a>
+      <a class="row" href="geoscience.html">
+        <span aria-hidden="true" class="art" style="background-position:0.6% 99%"></span>
+        <div>
+          <small>Energy · Computer vision </small>
+
+          <h2>Characterizing oil sands drill cores</h2>
+          <p>
+            With Suncor Energy, I worked with more than 10,000 drill-core images and associated measurements
+            to classify geological facies and estimate grain size. Combining VGG-16 image features with
+            random forest regression improved grain-size prediction by about 20% over the existing approach,
+            offering a way to screen samples before manual review.
+          </p>
+        </div>
+      </a>
+      <a class="row" href="healthcare.html">
+        <span aria-hidden="true" class="art" style="background-position:50% 47%"></span>
+        <div>
+          <small>Public health · Computational social science </small>
+
+          <h2>Public trust in Canadian healthcare</h2>
+          <p>
+            I analyzed 32,835 records from 118 Reddit communities to study how people discussed care in
+            Canada from 2020 to 2024. I paired sentiment analysis with topic modeling to identify the
+            concerns behind negative comments and shared the findings with Alberta Health Services.
+          </p>
+        </div>
+      </a>
+      <a class="row" href="digital-trust.html">
+        <span aria-hidden="true" class="art" style="background-position:50% 99%"></span>
+        <div>
+          <small>
+            Digital media · Natural language processing <em class="progress">Ongoing</em>
+          </small>
+
+          <h2>Detecting human and LLM-generated text</h2>
+          <p>
+            I curated a dataset of 89,529 texts to study how reliably models distinguish human writing from
+            generated news. I preserved source and generator metadata so I could investigate whether
+            classifiers learn patterns of authorship or cues specific to particular publishers and language
+            models.
+          </p>
+        </div>
+      </a>
+    </main>
+
+    <footer class="wrap">
+      <a href="mailto:fahim.anzum@ucalgary.ca">fahim.anzum@ucalgary.ca</a>
+      <div>
+        <a href="https://www.linkedin.com/in/anzumbivor/">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=gziajGcAAAAJ">Google Scholar</a>
+        <a href="https://github.com/anzumbivor">GitHub</a>
+      </div>
+    </footer>
+    <a href="#top" class="up" aria-label="Back to top" title="Back to top">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 15l7-7 7 7"/>
+      </svg>
+    </a>
+  </body>
+</html>

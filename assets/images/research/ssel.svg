@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 212" font-family="Arial, sans-serif" text-anchor="middle">
+  <title>Explicit emotion cues in a social post</title>
+  <rect x="0" y="0" width="300" height="212" rx="16" fill="#edf6f5"/>
+  <rect x="18" y="16" width="264" height="54" rx="8" fill="#fff"/>
+  <path d="M38 68v14l18-14Z" fill="#fff"/>
+  <rect x="33" y="31" width="24" height="24" rx="12" fill="#087369"/>
+  <rect x="41" y="35" width="8" height="8" rx="4" fill="#fff"/>
+  <path d="M37 50q8-12 16 0Z" fill="#fff"/>
+  <rect x="119" y="30" width="42" height="26" rx="4" fill="#c6e8df"/>
+  <rect x="246" y="30" width="15" height="26" rx="4" fill="#ffda9d"/>
+  <text x="164" y="49" font-size="17" fill="#153b49" font-weight="600"><tspan x="92">I’m so</tspan><tspan x="140">glad</tspan><tspan x="206">you came</tspan><tspan x="253">!!</tspan></text>
+  <path d="M150 74v12M56 98v-12h188v12M150 86v12" fill="none" stroke="#087369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 96h10l-5 6Z" fill="#087369"/>
+  <path d="M145 96h10l-5 6Z" fill="#087369"/>
+  <path d="M239 96h10l-5 6Z" fill="#087369"/>
+  <rect x="13" y="109" width="86" height="49" rx="8" fill="#fff"/>
+  <rect x="107" y="109" width="86" height="49" rx="8" fill="#fff"/>
+  <rect x="201" y="109" width="86" height="49" rx="8" fill="#fff"/>
+  <text x="56" y="128" font-size="14" fill="#087369" font-weight="600">Style</text>
+  <text x="150" y="128" font-size="14" fill="#087369" font-weight="600">Sentiment</text>
+  <text x="244" y="128" font-size="14" fill="#087369" font-weight="600">Phrase</text>
+  <text x="56" y="149" font-size="14" fill="#153b49" font-weight="600">adjective</text>
+  <text x="150" y="149" font-size="14" fill="#153b49" font-weight="600">positive</text>
+  <text x="244" y="149" font-size="14" fill="#153b49" font-weight="600">“so glad”</text>
+  <path d="M56 158v21h188v-21M150 158v14" fill="none" stroke="#087369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="99" y="166" width="102" height="33" rx="16" fill="#087369"/>
+  <text x="150" y="188" font-size="17" fill="#fff" font-weight="600">Joy</text>
+</svg>

@@ -1,0 +1,340 @@
+/* Study pages, publications, figures and tables */
+
+article {
+  border-bottom: 1px solid #dfe6e7;
+  padding: 32px 0;
+  scroll-margin: 0;
+}
+
+article h2 {
+  font-size: 2rem;
+  margin-top: 9px;
+  letter-spacing: -.025em;
+}
+
+.inner {
+  max-width: 810px;
+  padding: 32px 0 44px;
+}
+
+.inner h1 {
+  font-size: clamp(2.15rem, 3.55vw, 3.15rem);
+  margin: 10px 0 16px;
+  max-width: none;
+  text-wrap: balance;
+}
+
+.intro {
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+}
+
+article:first-of-type {
+  border-top: 1px solid #dfe6e7;
+}
+
+article p {
+  margin-top: 10px;
+}
+
+.inner .btn {
+  margin-top: 30px;
+}
+
+.resources {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.inner a:not(.row) {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.inner h2 {
+  font-size: 1.85rem;
+  letter-spacing: -.025em;
+  margin: 36px 0 12px;
+}
+
+.inner h3 {
+  font-size: 1.85rem;
+  letter-spacing: -.025em;
+  margin: 36px 0 12px;
+}
+
+.inner p {
+  margin: 10px 0 22px;
+}
+
+.inner .row h3 {
+  margin: 0 0 10px;
+}
+
+.inner article h3 {
+  margin: 0 0 10px;
+  font-size: 1.55rem;
+}
+
+.inner .row p {
+  margin: 6px 0;
+}
+
+.inner article p {
+  margin: 6px 0;
+  font-size: 1rem;
+}
+
+.inner .row {
+  margin-top: 10px;
+}
+
+.inner .row:last-child {
+  border-bottom: 1px solid #dde7e7;
+}
+
+figure {
+  margin: 28px 0;
+  padding: 22px;
+  border: 1px solid #dbe6e6;
+  border-radius: 12px;
+}
+
+.plot {
+  margin: 28px 0;
+  padding: 22px;
+  border: 1px solid #dbe6e6;
+  border-radius: 12px;
+  background: #f4f8f8;
+}
+
+figure img {
+  width: 100%;
+  display: block;
+  max-height: 540px;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+figcaption {
+  text-align: center;
+  color: #526673;
+  margin-top: 15px;
+}
+
+.plot div {
+  margin: 18px 0;
+}
+
+.plot i {
+  display: block;
+  background: var(--green);
+  height: 10px;
+  border-radius: 3px;
+  margin-top: 5px;
+}
+
+.plot b {
+  float: right;
+  margin-left: 12px;
+}
+
+.plot p {
+  border-left: 4px solid teal;
+  padding-left: 14px;
+  margin: 8px 0;
+}
+
+.scroll {
+  overflow: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #dde7e7;
+  background: #edf5f4;
+}
+
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #dde7e7;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--green);
+  font-size: 1.2rem;
+  padding: 15px 0;
+}
+
+details {
+  border-top: 1px solid #d5e2e2;
+}
+
+.tag {
+  color: var(--green);
+}
+
+.inner span {
+  color: inherit;
+}
+
+.years {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.more {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 50px;
+  padding-top: 22px;
+  border-top: 1px solid #ddd;
+}
+
+.switch {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inner .publication h3 a {
+  color: #143345;
+  text-decoration: none;
+}
+
+.inner .publication h3 a:hover {
+  text-decoration: underline;
+}
+
+.inner .publication h3 {
+  line-height: 1.29;
+}
+
+.publication .tag {
+  color: #096963;
+  font-weight: bold;
+  font-size: .9rem;
+}
+
+.study p {
+  line-height: 1.8;
+}
+
+.study figure img {
+  cursor: zoom-in;
+}
+
+.switch button[aria-pressed=true] {
+  background: var(--green);
+  color: white;
+}
+
+blockquote {
+  font: 1.5rem/1.7 Georgia;
+  margin: 20px 0;
+}
+
+mark {
+  background: #b2e6d7;
+  color: #103831;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--green);
+  margin: 22px 0;
+}
+
+output {
+  display: block;
+  color: #24545b;
+}
+
+.inner article {
+  padding: 22px 0;
+}
+
+.lookup {
+  font: inherit;
+  width: 100%;
+  padding: 13px 18px;
+  border: 1px solid #88aaa8;
+  border-radius: 9px;
+  background: #f9fcfc;
+}
+
+.matches {
+  font-size: .95rem;
+  margin: 10px 0;
+  color: #096963;
+}
+
+.bibliography {
+  margin-top: 34px;
+  border-top: 1px solid #c9ddda;
+}
+
+figure:has(img[src*="confusion"]) {
+  max-width: 490px;
+  margin: 22px auto;
+}
+
+.scroll td {
+  font-size: .95rem;
+  padding: 10px;
+}
+
+.scroll th {
+  font-size: .95rem;
+  padding: 10px;
+}
+
+.scroll tr:nth-child(even) {
+  background: #f7fafa;
+}
+
+@media (max-width: 800px) {
+  article h2 {
+    font-size: 1.65rem;
+  }
+
+  .inner h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .inner {
+    padding: 24px 0;
+  }
+
+  .intro {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+  }
+
+  figure {
+    padding: 7px;
+  }
+
+  .inner a {
+    overflow-wrap: anywhere;
+  }
+
+  .plot {
+    padding: 14px;
+  }
+}

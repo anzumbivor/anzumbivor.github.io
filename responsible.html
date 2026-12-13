@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Fahim Anzum | Bias, Fairness and Responsible AI</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/content.css">
+    <script defer src="assets/js/navigation.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" aria-label="Fahim Anzum home" href="index.html">
+          F Anzum<span></span>
+        </a>
+        <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav">
+          <a href="index.html">Home</a>
+          <a aria-current="page" href="research.html">Research</a>
+          <a href="projects.html">Projects</a>
+          <a href="publications.html">Publications</a>
+          <a href="experience.html">Experience</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content" class="inner wrap study">
+      <a href="research.html">All research</a>
+      <h1>Bias, Fairness and Responsible AI</h1>
+      <p class="intro">
+        An AI system can describe its reasoning accurately and still treat people unfairly. Our work
+        connects two stages of the problem, from whose experiences appear in a training sample to how
+        people are affected by the resulting decisions.
+      </p>
+
+      <h2>Whose voices appear in the data?</h2>
+      <p>
+        In our IEEE Cyberworlds paper, we examined how bias and fairness affect the use of AI in social
+        media mining. A platform attracts a particular audience, and only a subset of that audience
+        posts publicly. Filtering by language, topic or engagement narrows the sample again.
+      </p>
+      <p>
+        Consider a study of healthcare access. If a community rarely discusses its experiences publicly,
+        a classifier could label every observed post correctly and still give a misleading account of
+        that community. A useful analysis must identify which groups the data cover before interpreting
+        the predictions.
+      </p>
+
+      <h2>From a social media sample to a decision system</h2>
+      <p>
+        In our multidisciplinary TMLR review, we examined how definitions of bias, detection methods,
+        evaluation metrics and mitigation strategies fit together across domains. Fairness sits
+        alongside privacy, explainability and the ability to reproduce an evaluation.
+      </p>
+
+      <figure>
+        <a href="assets/images/responsible/trustworthy-ai.jpg">
+          <img loading="lazy" src="assets/images/responsible/trustworthy-ai.jpg" alt="Principles and challenges in trustworthy AI. Dehghani et al., TMLR, 2025.">
+        </a>
+        <figcaption>
+          Principles and challenges in trustworthy AI. Dehghani et al., TMLR, 2025.
+        </figcaption>
+      </figure>
+
+      <h2>Choosing a fairness measure</h2>
+      <p>
+        Suppose a model flags posts for human review. Equal selection rates ask whether groups receive
+        flags equally often. Equal opportunity asks whether relevant posts are found at similar rates. A
+        precision comparison asks how often a flag is justified. Each measure highlights a different
+        cost, so a team needs to specify the decision and affected population before choosing one.
+      </p>
+
+      <figure>
+        <a href="assets/images/responsible/bias-mitigation.jpg">
+          <img loading="lazy" src="assets/images/responsible/bias-mitigation.jpg" alt="Sources of bias, evaluation criteria and mitigation across the model lifecycle. Dehghani et al., TMLR, 2025.">
+        </a>
+        <figcaption>
+          Sources of bias, evaluation criteria and mitigation across the model lifecycle. Dehghani et al.,
+          TMLR, 2025.
+        </figcaption>
+      </figure>
+
+      <h2>Findings and impact</h2>
+      <p>
+        Our synthesis connects the origin of a disparity to the stage where intervention is possible.
+        Changing a threshold cannot recover the experiences of a population absent from training data.
+        Conversely, increasing sample size can leave unequal error rates intact. This distinction guides
+        the choice of data collection, model evaluation and post-deployment monitoring strategies.
+      </p>
+
+      <section class="bibliography">
+        <h2>Publications</h2>
+
+        <article class="publication" id="responsible">
+          <div>
+            <h3>
+              <a href="https://openreview.net/forum?id=1k833OTHpI" target="_blank" rel="noopener noreferrer">Trustworthy and Responsible AI for Human-Centric Autonomous Decision-Making
+              Systems</a>
+            </h3>
+            <p>
+              Farzaneh Dehghani, Mahsa Dibaji, <strong>Fahim Anzum</strong>, Lily Dey, Alican Basdemir, Sayeh
+              Bayat, Jean-Christophe Boucher, Steve Drew, Sarah Elaine Eaton, Richard Frayne, Gouri Ginde,
+              Ashley D. Harris, Yani Ioannou, Catherine A. Lebel, John T. Lysack, Leslie Salgado, Emma A. M.
+              Stanley, Roberto Souza, Ronnie de Souza Santos, Lana Wells, Tyler Williamson, Matthias Wilms,
+              Mark Ungrin, Marina Gavrilova, and Mariana Bento
+            </p>
+            <p class="pub-venue">Transactions on Machine Learning Research (TMLR), 2025.</p>
+            <p>
+              <a class="text-link" href="https://arxiv.org/abs/2408.15550" target="_blank" rel="noopener noreferrer">Earlier preprint </a>
+            </p>
+          </div>
+          <p>
+            <a href="https://scholar.google.com/scholar?q=%22Trustworthy+and+Responsible+AI+for+Human-Centric+Autonomous+Decision-Making+Systems%22">Google Scholar</a>
+          </p>
+        </article>
+
+        <article class="publication" id="bias-fairness">
+          <div>
+            <h3>
+              <a href="https://ieeexplore.ieee.org/document/9937358" target="_blank" rel="noopener noreferrer">Biases, Fairness, and Implications of Using AI in Social Media Data Mining</a>
+            </h3>
+            <p>
+              <strong>Fahim Anzum</strong>, Ashratuz Zavin Asha, and Marina L. Gavrilova
+            </p>
+            <p class="pub-venue">IEEE International Conference on Cyberworlds (CW), pp. 251–254, 2022.</p>
+          </div>
+          <p>
+            <a href="https://scholar.google.com/scholar?q=%22Biases%2C+Fairness%2C+and+Implications+of+Using+AI+in+Social+Media+Data+Mining%22">Google Scholar</a>
+          </p>
+        </article>
+
+        <article class="publication" id="fairhealthgrid">
+          <div>
+            <h3>
+              <a href="https://aisel.aisnet.org/amcis2025/intelfuture/intelfuture/46/" target="_blank" rel="noopener noreferrer">FairHealthGrid: A Systematic Framework for Evaluating Bias Mitigation
+              Strategies in Healthcare Machine Learning</a>
+            </h3>
+            <p>
+              Pedro Paiva, Farzaneh Dehghani, <strong>Fahim Anzum</strong>, Mansi Singhal, Ayah Metwali,
+              Marina Gavrilova, and Mariana Bento
+            </p>
+            <p class="pub-venue">
+              31st Americas Conference on Information Systems (AMCIS), Proceedings, paper 46, 2025.
+            </p>
+            <p>
+              <a class="text-link" href="https://aisel.aisnet.org/amcis2025/awards.html" target="_blank" rel="noopener noreferrer">Conference recognition </a>
+            </p>
+          </div>
+          <span class="tag">Top 25% Papers</span>
+          <p>
+            <a href="https://scholar.google.com/scholar?q=%22FairHealthGrid%3A+A+Systematic+Framework+for+Evaluating+Bias+Mitigation+Strategies+in+Healthcare+Machine+Learning%22">Google Scholar</a>
+          </p>
+        </article>
+      </section>
+      <div class="more">
+        <a href="research.html">Research overview</a>
+        <a href="ssel.html">Explore SSEL</a>
+      </div>
+    </main>
+
+    <footer class="wrap">
+      <a href="mailto:fahim.anzum@ucalgary.ca">fahim.anzum@ucalgary.ca</a>
+      <div>
+        <a href="https://www.linkedin.com/in/anzumbivor/">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=gziajGcAAAAJ">Google Scholar</a>
+        <a href="https://github.com/anzumbivor">GitHub</a>
+      </div>
+    </footer>
+    <a href="#top" class="up" aria-label="Back to top" title="Back to top">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 15l7-7 7 7"/>
+      </svg>
+    </a>
+  </body>
+</html>
