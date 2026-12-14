@@ -212,6 +212,25 @@ function renderDashboard() {
   drawBars('traffic-periods', periods.sort());
   drawBars('traffic-locations', locations.slice(0, 10));
   drawHeatmap(rows);
+  const url = new URL(location.href);
+  for (const [key, select] of filters) {
+    if (select.value) url.searchParams.set(key, select.value);
+    else url.searchParams.delete(key);
+  }
+  url.hash = 'dashboard';
+  const summary = byId('traffic-share');
+  summary.href = url.href;
+  summary.onclick = async event => {
+    event.preventDefault();
+    try {
+      await navigator.clipboard.writeText(url.href);
+      summary.textContent = 'Link copied ✓';
+      setTimeout(() => summary.textContent = 'Copy filtered view', 1800);
+    } catch { window.prompt('Copy this filtered dashboard link', url.href); }
+  };
+  const monthly = tally(rows, 'month').sort();
+  const csv = ['month,incidents', ...monthly.map(pair => pair.join(','))].join('\n');
+  byId('traffic-export').href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
 }
 
 function resetFilters() {
@@ -222,7 +241,7 @@ function resetFilters() {
 async function loadIncidents() {
   const status = byId('traffic-status');
   try {
-    const response = await fetch(document.querySelector('#dashboard a[download]').href);
+    const response = await fetch(byId('traffic-source').href);
     if (!response.ok) throw Error('Archive unavailable.');
     incidents = parseCSV(await response.text());
     if (!incidents.length) throw Error('Empty incident archive.');
@@ -236,7 +255,12 @@ async function loadIncidents() {
     }
 
     byId('reset-traffic').addEventListener('click', resetFilters);
-    resetFilters();
+    const params = new URLSearchParams(location.search);
+    for (const [key, input] of filters) {
+      const value = params.get(key);
+      if ([...input.options].some(option => option.value === value)) input.value = value;
+    }
+    renderDashboard();
     byId('traffic-filters').hidden = false;
     status.textContent = formatCount(incidents.length) +
       ' records loaded. Filter the dashboard by year, quadrant, weekday or time period.';

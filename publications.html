@@ -3,18 +3,34 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="assets/js/theme.js"></script>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://anzumbivor.github.io/publications.html">
+    <meta name="description" content="Find publications and theses by Fahim Anzum by year, research area and type. Export individual references in BibTeX.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Fahim Anzum | Publications">
+    <meta property="og:description" content="Find publications and theses by Fahim Anzum by year, research area and type. Export individual references in BibTeX.">
+    <meta property="og:url" content="https://anzumbivor.github.io/publications.html">
+    <meta property="og:image" content="https://anzumbivor.github.io/assets/images/share.png">
+    <meta property="og:image:alt" content="Fahim Anzum, AI researcher, data scientist and educator">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Fahim Anzum | Publications", "url": "https://anzumbivor.github.io/publications.html", "description": "Find publications and theses by Fahim Anzum by year, research area and type. Export individual references in BibTeX.", "author": {"@type": "Person", "name": "Fahim Anzum", "url": "https://anzumbivor.github.io/", "sameAs": ["https://scholar.google.com/citations?user=gziajGcAAAAJ", "https://www.linkedin.com/in/anzumbivor/", "https://github.com/anzumbivor"]}}</script>
     <title>Fahim Anzum | Publications</title>
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/content.css">
     <script defer src="assets/js/navigation.js"></script>
+    <link rel="stylesheet" href="assets/css/portfolio.css">
+    <script defer src="assets/js/settings.js"></script>
+    <script defer src="assets/js/portfolio.js"></script>
+    <script defer src="assets/js/visits.js"></script>
     <script defer src="assets/js/publications.js"></script>
   </head>
   <body id="top">
     <a class="skip" href="#content">Skip to content</a>
     <header>
       <div class="wrap bar">
-        <a class="logo" aria-label="Fahim Anzum home" href="index.html">
-          F Anzum<span></span>
+        <a class="logo" aria-label="Fahim Anzum, PhD – Home" href="index.html">
+          Fahim Anzum, PhD
         </a>
         <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
         <nav id="nav">
@@ -33,7 +49,14 @@
         Journal articles, conference papers, book chapters and theses, organized by year. See <a href="https://scholar.google.com/citations?user=gziajGcAAAAJ&amp;hl=en">Google Scholar</a> for
         citations and additional records.
       </p>
+      <div class="metrics-line" id="impact"></div>
       <input class="lookup" type="search" aria-label="Find a publication" placeholder="Find a publication by title, author, venue or year…">
+      <div class="tools">
+        <select id="year" aria-label="Publication year"><option value="">All years</option></select>
+        <select id="type" aria-label="Publication type"><option value="">All types</option></select>
+        <select id="domain" aria-label="Research area"><option value="">All areas</option></select>
+        <button id="clear">Reset</button>
+      </div>
       <div class="matches" role="status"></div>
       <div class="years">
         <a href="#yr2026">2026</a>
