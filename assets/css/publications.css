@@ -109,18 +109,23 @@
 .publications .publication .text-link,
 .publications .publication .cite,
 .publications .publication .project-link {
-  display: inline-block;
+  display: inline-flex;
   width: auto;
-  margin: 6px 13px 0 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
+  min-height: 29px;
+  align-items: center;
+  justify-content: center;
+  margin: 7px 7px 0 0;
+  padding: 4px 10px;
+  border: 1px solid var(--rule, #cbd9d8);
+  border-radius: 5px;
+  background: transparent;
   color: var(--green);
   font: inherit;
   font-size: .8rem;
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1.2;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 .publications .publication .text-link:hover,
