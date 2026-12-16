@@ -88,24 +88,4 @@
     }
   }
 
-  const search = document.getElementById('publication-search');
-  const status = document.getElementById('publication-search-status');
-  if (search && status) {
-    const sections = [...document.querySelectorAll('.publications section[id^="yr"]')];
-    const update = () => {
-      const query = search.value.trim().toLocaleLowerCase();
-      let visible = 0;
-      for (const paper of papers) {
-        const haystack = [paper.title, paper.authors, paper.venue, paper.year, paper.id].join(' ').toLocaleLowerCase();
-        const show = !query || haystack.includes(query);
-        paper.element.hidden = !show;
-        if (show) visible++;
-      }
-      for (const section of sections) {
-        section.hidden = !section.querySelector('article.publication:not([hidden])');
-      }
-      status.textContent = query ? visible + ' matching publication' + (visible === 1 ? '' : 's') : '';
-    };
-    search.addEventListener('input', update);
-  }
 })();
