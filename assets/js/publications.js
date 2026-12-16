@@ -48,44 +48,71 @@
   }
  
   const projectPages = {
-    'xemorec-paper': ['Project', 'xemorec.html'],
-    'emoblend-journal': ['Project', 'emoblend.html'],
-    'emoblend-conference': ['Project', 'emoblend.html'],
-    'ssel-paper': ['Project', 'ssel.html'],
-    'healthcare-trust': ['Project', 'healthcare.html'],
-    'responsible': ['Project', 'responsible.html'],
-    'oil-sands': ['Project', 'geoscience.html']
+    'xemorec-paper': 'xemorec.html',
+    'emoblend-journal': 'emoblend.html',
+    'emoblend-conference': 'emoblend.html',
+    'ssel-paper': 'ssel.html',
+    'healthcare-trust': 'healthcare.html',
+    'responsible': 'responsible.html',
+    'oil-sands': 'geoscience.html'
+  };
+
+  const resourceLabels = {
+    'doctoral-dissertation': 'Dissertation',
+    'masters-thesis': 'Thesis listing',
+    'fairhealthgrid': 'Recognition',
+    'responsible': 'Preprint'
   };
 
   for (const paper of papers) {
+    const details = paper.element.querySelector('div');
+    const actions = document.createElement('div');
+    actions.className = 'pub-actions';
+    const titleLink = details.querySelector('h3 a');
+    if (titleLink) {
+      const link = titleLink.cloneNode(false);
+      link.textContent = paper.type === 'Book chapter' ? 'Chapter' : 'Paper';
+      actions.append(link);
+    }
+    const resource = details.querySelector('p a.text-link');
+    if (resource) {
+      const paragraph = resource.parentElement;
+      resource.title = text(resource);
+      resource.textContent = resourceLabels[paper.id] || resource.title;
+      resource.classList.remove('text-link');
+      actions.append(resource);
+      if (!text(paragraph)) paragraph.remove();
+    }
+    if (projectPages[paper.id]) {
+      const project = document.createElement('a');
+      project.href = projectPages[paper.id];
+      project.textContent = 'Project';
+      actions.append(project);
+    }
+
     const copy = document.createElement('button');
     copy.className = 'cite';
-    copy.textContent = 'Copy BibTeX';
+    copy.textContent = 'BibTeX';
+    copy.title = 'Copy BibTeX';
+    copy.setAttribute('aria-label', 'Copy BibTeX for ' + paper.title);
     copy.setAttribute('aria-live', 'polite');
     copy.onclick = async () => {
       const reference = bibtex(paper);
       try {
         await navigator.clipboard.writeText(reference);
-        copy.textContent = 'Copied ✓';
-        setTimeout(() => copy.textContent = 'Copy BibTeX', 1800);
+        copy.textContent = 'Copied';
+        setTimeout(() => copy.textContent = 'BibTeX', 1800);
       } catch {
         const area = document.createElement('textarea');
         area.readOnly = true;
         area.value = reference;
         area.setAttribute('aria-label', 'BibTeX citation');
-        copy.replaceWith(area);
+        actions.after(area);
+        copy.remove();
         area.select();
       }
     };
-    if (projectPages[paper.id]) {
-      const [label, href] = projectPages[paper.id];
-      const project = document.createElement('a');
-      project.className = 'project-link';
-      project.href = href;
-      project.textContent = label + ' →';
-      copy.insertAdjacentElement('beforebegin', project);
-    }
-    paper.element.querySelector('div').append(copy);
+    actions.append(copy);
+    details.append(actions);
   }
-
 })();
