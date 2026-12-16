@@ -74,11 +74,7 @@
             <a href="ssel.html">Interpretable Emotion Recognition</a>
           </h2>
           <p>
-            Social media posts often convey similar sentiment while expressing different emotions. I
-            developed SSEL to retain identifiable evidence from writing style, sentiment and linguistic
-            structure throughout feature selection and classification. The study showed that a compact
-            representation could preserve predictive information while exposing systematic confusion between
-            related emotions.
+            Social media posts can convey similar sentiment while expressing different emotions. I developed SSEL to represent emotion through identifiable linguistic evidence: TF–IDF phrase features, sentiment signals and part-of-speech patterns. A genetic-algorithm selection stage reduced the feature set from 15,266 to 5,012 features (67.17%) before classification. The resulting model retained predictive performance while making the selected evidence more inspectable; the analysis also exposed confusion between related emotions such as joy and love.
           </p>
           <p class="outcome">IEEE Access · 2023</p>
           <a href="ssel.html">Explore the study</a>
@@ -94,11 +90,7 @@
             <a href="emoblend.html">Hybrid Learning for Affective AI</a>
           </h2>
           <p>
-            Contextual models capture relationships that hand-designed features can miss. Whether explicit
-            evidence still contributes once context is available remained an open question. EmoBlend Fusion
-            combines the two predictions and tests each pathway independently. The results establish that
-            explicit features add complementary information and give practitioners a way to inspect both
-            sources of evidence.
+            Contextual language models capture relationships that explicit features may miss, but it is not clear whether those features remain useful once contextual representations are available. EmoBlend Fusion combines an explicit linguistic pathway with a BERT-based CNN–BiLSTM pathway at the prediction level. Ablation experiments compare each pathway with the fused model, testing whether the two sources contribute complementary information rather than assuming that a larger architecture is better.
           </p>
           <p class="outcome">IEEE ICHMS Best Student Paper · 2024 · TCSS under review</p>
           <a href="emoblend.html">Explore the study</a>
@@ -114,10 +106,7 @@
             <a href="xemorec.html">Evaluating the Faithfulness of AI Explanations</a>
           </h2>
           <p>
-            An explanation can appear convincing even when it poorly reflects the prediction. I developed
-            xEmoRec to compare explanation methods against changes in model behavior across single-label and
-            multilabel emotion recognition. The study identifies when target-specific attribution is more
-            informative than attention and shows how evaluation choices can alter that conclusion.
+            An explanation can appear plausible while failing to reflect the evidence used by a model. I developed xEmoRec to evaluate explanation faithfulness through model-behaviour tests across single-label and multilabel emotion recognition. The study compares target-specific Integrated Gradients with attention-based explanations using deletion tests and statistical comparisons. It finds that attribution performance depends on the dataset and evaluation choices, making faithfulness an empirical property to test rather than a quality to infer from an explanation’s appearance.
           </p>
           <p class="outcome">Doctoral dissertation · 2026 · JCP under review</p>
           <a href="xemorec.html">Explore the study</a>
