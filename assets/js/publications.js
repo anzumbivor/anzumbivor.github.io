@@ -1,5 +1,5 @@
 (() => {
-  // Keys match stable publication anchors. New records default to conference papers.
+  const text = el => el.textContent.trim().replace(/\\s+/g, ' ');
   const types = {
     'Under review': ['xemorec-paper', 'emoblend-journal'],
     'Doctoral dissertation': ['doctoral-dissertation'],
@@ -9,52 +9,16 @@
     'Conference paper': ['healthcare-trust', 'fairhealthgrid', 'emoblend-conference', 'bias-fairness', 'women-career-traits', 'automotive-displays', 'fire-exit', 'augmented-reality', 'shortest-path', 'smart-chair'],
     'Extended abstract': ['oil-sands']
   };
-  const subjects = {
-    'Affective computing': ['xemorec-paper','emoblend-journal','doctoral-dissertation','emoblend-conference','ssel-paper','micro-expression','women-career-traits'],
-    'Trustworthy AI': ['xemorec-paper','emoblend-journal','doctoral-dissertation','responsible','bias-fairness','trustworthy-vision','fairhealthgrid','biometrics-chapter'],
-    'Health': ['healthcare-trust','fairhealthgrid'],
-    'Computer vision': ['trustworthy-vision','micro-expression','oil-sands','biometrics-chapter','masters-thesis'],
-    'Human–computer interaction': ['automotive-displays','augmented-reality','smart-chair'],
-    'Algorithms': ['fire-exit','shortest-path']
-  };
-  const text = el => el.textContent.trim().replace(/\s+/g, ' ');
-  const normalize = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const search = document.querySelector('.lookup');
-  const [year, type, domain] = document.querySelectorAll('.tools select');
-  const groups = [...document.querySelectorAll('section[id^=yr]')];
   const papers = [...document.querySelectorAll('article.publication')].map(element => ({
     element,
     id: element.id,
     year: element.closest('section').id.slice(2),
     type: Object.keys(types).find(t => types[t].includes(element.id)) || 'Conference paper',
-    subjects: Object.keys(subjects).filter(d => subjects[d].includes(element.id)),
     title: text(element.querySelector('h3')),
     authors: text(element.querySelector('p')),
     venue: text(element.querySelector('.pub-venue')),
-    url: element.querySelector('a')?.href,
-    keywords: normalize(text(element))
+    url: element.querySelector('h3 a')?.href || element.querySelector('a')?.href
   }));
-  const options = (select, values) => {
-    for (const value of new Set(values)) select.add(new Option(value, value));
-  };
-  options(year, papers.map(p => p.year));
-  options(type, papers.map(p => p.type));
-  options(domain, Object.keys(subjects));
-  const total = label => papers.filter(p => p.type === label).length;
-  const impact = document.getElementById('impact');
-  const counts = ['Journal article','Conference paper','Book chapter','Thesis','Under review'];
-  const labels = ['journal articles','conference papers','book chapters','theses','under review'];
-  const metrics = counts.map((key, i) => [total(key), labels[i]]);
-  const scholar = portfolio.scholar;
-  if (scholar) metrics.push([scholar.citations,'citations'],[scholar.hIndex,'h-index'],[scholar.i10,'i10-index']);
-  for (const [value, label] of metrics) {
-    const metric = document.createElement('div');
-    const number = document.createElement('b');
-    number.textContent = value;
-    metric.append(number, ' ' + label);
-    impact.append(metric);
-  }
-  if (scholar) impact.append('Scholar · ' + scholar.asOf);
 
   function bibtex(p) {
     const kind = { 'Under review':'unpublished', 'Book chapter':'incollection',
@@ -82,7 +46,7 @@
       '  ' + key + ' = {' + val.replace(/[&%#_]/g, '\\$&') + '}');
     return '@' + (kind[p.type] || 'inproceedings') + '{' + p.id + p.year + ',\n' + body.join(',\n') + '\n}';
   }
-
+ 
   for (const paper of papers) {
     const copy = document.createElement('button');
     copy.className = 'cite';
@@ -105,30 +69,4 @@
     };
     paper.element.querySelector('div').append(copy);
   }
-
-  function update() {
-    const words = normalize(search.value).split(' ');
-    let count = 0;
-    for (const p of papers) {
-      const visible = (!year.value || p.year === year.value) &&
-        (!type.value || p.type === type.value) &&
-        (!domain.value || p.subjects.includes(domain.value)) &&
-        words.every(word => p.keywords.includes(word));
-      p.element.hidden = !visible;
-      if (visible) count++;
-    }
-    for (const group of groups) {
-      group.hidden = !group.querySelector('article:not([hidden])');
-      const link = document.querySelector('.years a[href="#' + group.id + '"]');
-      if (link) link.hidden = group.hidden;
-    }
-    document.querySelector('.matches').textContent = count ? count + ' of ' + papers.length + ' records' : 'No matches. Try resetting the filters.';
-  }
-  search.oninput = update;
-  year.onchange = type.onchange = domain.onchange = update;
-  document.getElementById('clear').onclick = () => {
-    year.value = type.value = domain.value = search.value = '';
-    update();
-  };
-  update();
 })();
