@@ -95,3 +95,24 @@
     justify-self: center;
   }
 }
+
+.study-details {
+  margin: 13px 0 0 !important;
+  font-size: .98rem;
+  font-weight: 600;
+}
+.study-details a {
+  color: var(--green);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.study-details a:hover {
+  text-decoration: underline;
+}
+.study-details span {
+  display: inline-block;
+  transition: transform .18s ease;
+}
+.study-details a:hover span {
+  transform: translateX(3px);
+}
