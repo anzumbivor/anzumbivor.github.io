@@ -1,5 +1,5 @@
 (() => {
-  const text = el => el.textContent.trim().replace(/\\s+/g, ' ');
+  const text = el => el.textContent.trim().replace(/\s+/g, ' ');
   const types = {
     'Under review': ['xemorec-paper', 'emoblend-journal'],
     'Doctoral dissertation': ['doctoral-dissertation'],
