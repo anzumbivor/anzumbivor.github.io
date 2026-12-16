@@ -48,13 +48,13 @@
   }
  
   const projectPages = {
-    'xemorec-paper': ['xEmoRec project', 'xemorec.html'],
-    'emoblend-journal': ['EmoBlend project', 'emoblend.html'],
-    'emoblend-conference': ['EmoBlend project', 'emoblend.html'],
-    'ssel-paper': ['SSEL project', 'ssel.html'],
-    'healthcare-trust': ['Healthcare project', 'healthcare.html'],
-    'responsible': ['Research details', 'responsible.html'],
-    'oil-sands': ['Oil-sands project', 'geoscience.html']
+    'xemorec-paper': ['Project', 'xemorec.html'],
+    'emoblend-journal': ['Project', 'emoblend.html'],
+    'emoblend-conference': ['Project', 'emoblend.html'],
+    'ssel-paper': ['Project', 'ssel.html'],
+    'healthcare-trust': ['Project', 'healthcare.html'],
+    'responsible': ['Project', 'responsible.html'],
+    'oil-sands': ['Project', 'geoscience.html']
   };
 
   for (const paper of papers) {
@@ -77,15 +77,15 @@
         area.select();
       }
     };
-    paper.element.querySelector('div').append(copy);
     if (projectPages[paper.id]) {
       const [label, href] = projectPages[paper.id];
       const project = document.createElement('a');
       project.className = 'project-link';
       project.href = href;
       project.textContent = label + ' →';
-      copy.insertAdjacentElement('afterend', project);
+      copy.insertAdjacentElement('beforebegin', project);
     }
+    paper.element.querySelector('div').append(copy);
   }
 
 })();
