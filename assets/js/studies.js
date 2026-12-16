@@ -16,6 +16,56 @@
   new ResizeObserver(progress).observe(main);
   progress();
 
+  // Group each citation's resources without repeating the dissertation or award label.
+  for (const entry of main.querySelectorAll('article.publication')) {
+    const row = document.createElement('div');
+    row.className = 'pub-actions';
+    const tag = entry.querySelector('.tag');
+    const resource = entry.querySelector('a.text-link');
+    const paper = entry.querySelector('h3 a');
+    if (paper) {
+      const link = paper.cloneNode(false);
+      link.textContent = 'Paper';
+      row.append(link);
+    }
+    if (resource) {
+      resource.title = resource.textContent.trim();
+      const useTag = tag && ['doctoral-dissertation', 'fairhealthgrid'].includes(entry.id);
+      if (useTag) resource.textContent = tag.textContent.trim();
+      if (entry.id === 'responsible') resource.textContent = 'Preprint';
+      const paragraph = resource.closest('p');
+      row.append(resource);
+      paragraph?.remove();
+      if (useTag) tag.remove();
+      else if (tag) row.append(tag);
+    } else if (tag) {
+      row.append(tag);
+    }
+    const scholar = entry.querySelector(':scope > p > a[href*="scholar.google.com"]');
+    if (scholar) {
+      const paragraph = scholar.parentElement;
+      if (entry.id === 'emoblend-conference') {
+        const prefix = document.createElement('span');
+        prefix.className = 'scholar-prefix';
+        prefix.textContent = 'Google';
+        scholar.setAttribute('aria-label', 'Google Scholar');
+        scholar.replaceChildren(prefix, 'Scholar');
+      }
+      row.append(scholar);
+      paragraph.remove();
+    }
+    if (row.childElementCount) entry.append(row);
+  }
+
+  for (const group of main.querySelectorAll('.resources')) {
+    group.classList.add('pub-actions');
+    for (const link of group.querySelectorAll('a.text-link')) {
+      link.title = link.textContent.trim();
+      if (link.hostname === 'github.com') link.textContent = 'Repository';
+      else if (link.title.includes('Research Paper')) link.textContent = 'Paper';
+    }
+  }
+
   for (const image of main.querySelectorAll('figure img')) {
     const link = image.closest('a');
     if (!link) continue;
