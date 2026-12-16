@@ -2,9 +2,12 @@
   // Keys match stable publication anchors. New records default to conference papers.
   const types = {
     'Under review': ['xemorec-paper', 'emoblend-journal'],
-    'Thesis': ['doctoral-dissertation', 'masters-thesis'],
+    'Doctoral dissertation': ['doctoral-dissertation'],
+    'Master’s thesis': ['masters-thesis'],
     'Book chapter': ['trustworthy-vision', 'biometrics-chapter'],
-    'Journal article': ['responsible', 'ssel-paper', 'micro-expression']
+    'Journal article': ['responsible', 'ssel-paper', 'micro-expression'],
+    'Conference paper': ['healthcare-trust', 'fairhealthgrid', 'emoblend-conference', 'bias-fairness', 'women-career-traits', 'automotive-displays', 'fire-exit', 'augmented-reality', 'shortest-path', 'smart-chair'],
+    'Extended abstract': ['oil-sands']
   };
   const subjects = {
     'Affective computing': ['xemorec-paper','emoblend-journal','doctoral-dissertation','emoblend-conference','ssel-paper','micro-expression','women-career-traits'],
@@ -55,7 +58,8 @@
 
   function bibtex(p) {
     const kind = { 'Under review':'unpublished', 'Book chapter':'incollection',
-      'Journal article':'article', 'Thesis':p.id === 'masters-thesis' ? 'mastersthesis' : 'phdthesis' };
+      'Journal article':'article', 'Doctoral dissertation':'phdthesis',
+      'Master’s thesis':'mastersthesis', 'Extended abstract':'inproceedings' };
     const fields = {
       title: '{' + p.title + '}',
       author: p.authors.replace(/,? and /g, ', ').split(', ').join(' and '),
@@ -63,7 +67,7 @@
     };
     const name = p.venue.split(/, (?:vol\.|pp\.|Proceedings|book chapter|extended abstract|Springer Nature|IGI Global|Lecture Notes|20\d\d)/)[0];
     if (p.type === 'Under review') fields.note = 'Under review at ' + name;
-    else if (p.type === 'Thesis') fields.school = 'University of Calgary';
+    else if (p.type === 'Doctoral dissertation' || p.type === 'Master’s thesis') fields.school = 'University of Calgary';
     else if (p.type === 'Journal article') fields.journal = name;
     else fields.booktitle = name;
     const volume = p.venue.match(/vol\. (\d+)/);
