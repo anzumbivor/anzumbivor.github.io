@@ -106,45 +106,6 @@
   line-height: 1.5;
   white-space: nowrap;
 }
-.publications .pub-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-  overflow-x: auto;
-  padding: 2px;
-  margin-left: -2px;
-}
-.publications .pub-actions > :is(a, button) {
-  flex: none;
-  display: inline-flex;
-  width: auto;
-  min-height: 29px;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  padding: 4px 10px;
-  border: 1px solid color-mix(in srgb, var(--green) 36%, var(--page));
-  border-radius: 5px;
-  background: transparent;
-  color: var(--green);
-  font: inherit;
-  font-size: .8rem;
-  font-weight: 500;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.publications .pub-actions > :is(a, button):is(:hover, :focus-visible) {
-  border-color: currentColor;
-  background: color-mix(in srgb, var(--green) 6%, transparent);
-  text-decoration: none;
-}
-@media (max-width: 400px) {
-  .publications .pub-actions { gap: 5px; }
-  .publications .pub-actions > :is(a, button) { padding-inline: 6px; }
-}
 .publications .publication .cite { appearance: none; }
 @media (max-width: 680px) {
   .publications { padding-top: 24px; }
