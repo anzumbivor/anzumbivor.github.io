@@ -47,6 +47,16 @@
     return '@' + (kind[p.type] || 'inproceedings') + '{' + p.id + p.year + ',\n' + body.join(',\n') + '\n}';
   }
  
+  const projectPages = {
+    'xemorec-paper': ['xEmoRec project', 'xemorec.html'],
+    'emoblend-journal': ['EmoBlend project', 'emoblend.html'],
+    'emoblend-conference': ['EmoBlend project', 'emoblend.html'],
+    'ssel-paper': ['SSEL project', 'ssel.html'],
+    'healthcare-trust': ['Healthcare project', 'healthcare.html'],
+    'responsible': ['Research details', 'responsible.html'],
+    'oil-sands': ['Oil-sands project', 'geoscience.html']
+  };
+
   for (const paper of papers) {
     const copy = document.createElement('button');
     copy.className = 'cite';
@@ -68,5 +78,34 @@
       }
     };
     paper.element.querySelector('div').append(copy);
+    if (projectPages[paper.id]) {
+      const [label, href] = projectPages[paper.id];
+      const project = document.createElement('a');
+      project.className = 'project-link';
+      project.href = href;
+      project.textContent = label + ' →';
+      copy.insertAdjacentElement('afterend', project);
+    }
+  }
+
+  const search = document.getElementById('publication-search');
+  const status = document.getElementById('publication-search-status');
+  if (search && status) {
+    const sections = [...document.querySelectorAll('.publications section[id^="yr"]')];
+    const update = () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const paper of papers) {
+        const haystack = [paper.title, paper.authors, paper.venue, paper.year, paper.id].join(' ').toLocaleLowerCase();
+        const show = !query || haystack.includes(query);
+        paper.element.hidden = !show;
+        if (show) visible++;
+      }
+      for (const section of sections) {
+        section.hidden = !section.querySelector('article.publication:not([hidden])');
+      }
+      status.textContent = query ? visible + ' matching publication' + (visible === 1 ? '' : 's') : '';
+    };
+    search.addEventListener('input', update);
   }
 })();
