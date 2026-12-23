@@ -1,11 +1,11 @@
 (() => {
   const text = el => el.textContent.trim().replace(/\s+/g, ' ');
   const types = {
-    'Under review': ['xemorec-paper', 'emoblend-journal'],
+    'Under review': ['emoblend-journal'],
     'Doctoral dissertation': ['doctoral-dissertation'],
     'Master’s thesis': ['masters-thesis'],
     'Book chapter': ['trustworthy-vision', 'biometrics-chapter'],
-    'Journal article': ['responsible', 'ssel-paper', 'micro-expression'],
+    'Journal article': ['xemorec-paper', 'responsible', 'ssel-paper', 'micro-expression'],
     'Conference paper': ['healthcare-trust', 'fairhealthgrid', 'emoblend-conference', 'bias-fairness', 'women-career-traits', 'automotive-displays', 'fire-exit', 'augmented-reality', 'shortest-path', 'smart-chair'],
     'Extended abstract': ['oil-sands']
   };
@@ -37,6 +37,11 @@
     const volume = p.venue.match(/vol\. (\d+)/);
     const pages = p.venue.match(/pp\. (\d+)[–-](\d+)/);
     if (volume) fields.volume = volume[1];
+    const article = p.venue.match(/no\. (\d+), article (\d+)/);
+    if (article) {
+      fields.number = article[1];
+      fields.pages = article[2];
+    }
     if (pages) fields.pages = pages[1] + '--' + pages[2];
     if (p.venue.includes('Springer Nature')) fields.publisher = 'Springer Nature';
     if (p.venue.includes('IGI Global')) fields.publisher = 'IGI Global';
