@@ -105,9 +105,10 @@
             <a href="xemorec.html">Evaluating the Faithfulness of AI Explanations</a>
           </h2>
           <p>
-            An explanation can appear plausible while failing to reflect the evidence used by a model. I developed xEmoRec to evaluate explanation faithfulness through model-behaviour tests across single-label and multilabel emotion recognition. The study compares target-specific Integrated Gradients with attention-based explanations using deletion tests and statistical comparisons. On CARER, Integrated Gradients achieved a deletion AUC of 0.2623 versus 0.3057 for attention; on GoEmotions, the corresponding values were 0.4512 and 0.5953. Lower deletion AUC indicates a faster decline in target confidence as highly ranked tokens are removed. The study also shows that explanation rankings and conclusions depend on the dataset and evaluation protocol.
+            An explanation can appear plausible while failing to reflect the evidence used by a model. I developed xEmoRec to evaluate explanation faithfulness through model-behaviour tests across single-label and multilabel emotion recognition. The study compares target-specific Integrated Gradients with attention-based explanations using deletion tests and statistical comparisons. On CARER, Integrated Gradients achieved a deletion AUC of 0.2623 versus 0.3057 for attention; on GoEmotions, the corresponding values were 0.4512 and 0.5953. Lower deletion AUC indicates a faster decline in target confidence as highly ranked tokens are removed. On GoEmotions, this advantage held when we ranked tokens by their net positive contribution and masked them. It disappeared when we ranked tokens by absolute attribution.
           </p>
           <div class="pub-actions study-links">
+            <a href="https://doi.org/10.3390/jcp0004699535" target="_blank" rel="noopener noreferrer">JCP 2027 (Open access)</a>
             <a href="https://hdl.handle.net/1880/126610" target="_blank" rel="noopener noreferrer">Dissertation 2026</a>
             <span class="study-details"><a href="xemorec.html">Research Details <span aria-hidden="true">→</span></a></span>
           </div>
